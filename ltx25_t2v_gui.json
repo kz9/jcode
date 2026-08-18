@@ -1,5 +1,5 @@
 {
-  "id": "1ef4c56b-bf23-4d72-a46c-48e440dec0f2",
+  "id": "d6b94486-bfe4-4d78-955a-3fe91cbec523",
   "revision": 0,
   "last_node_id": 15,
   "last_link_id": 16,
@@ -44,14 +44,14 @@
         "Node name for S&R": "VAELoader",
         "models": [
           {
-            "name": "ltx-2.5-video-vae-bf16.safetensors",
-            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors",
+            "name": "ltx-2.5-video-vae-conv-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-conv-bf16.safetensors",
             "directory": "vae"
           }
         ]
       },
       "widgets_values": [
-        "ltx-2.5-video-vae-bf16.safetensors"
+        "ltx-2.5-video-vae-conv-bf16.safetensors"
       ]
     },
     {
@@ -449,7 +449,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        8739473269688762172,
+        2301611371631935648,
         "randomize"
       ]
     },
