@@ -1,8 +1,8 @@
 {
-  "id": "d6b94486-bfe4-4d78-955a-3fe91cbec523",
+  "id": "cac8a7c6-c67b-4a17-9c5e-48065c758e22",
   "revision": 0,
-  "last_node_id": 15,
-  "last_link_id": 16,
+  "last_node_id": 25,
+  "last_link_id": 30,
   "nodes": [
     {
       "id": 1,
@@ -34,7 +34,8 @@
           "type": "VAE",
           "slot_index": 0,
           "links": [
-            14
+            14,
+            22
           ]
         }
       ],
@@ -92,7 +93,7 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            5
+            17
           ]
         }
       ],
@@ -318,7 +319,8 @@
           "type": "CONDITIONING",
           "slot_index": 0,
           "links": [
-            6
+            6,
+            24
           ]
         },
         {
@@ -326,7 +328,8 @@
           "type": "CONDITIONING",
           "slot_index": 1,
           "links": [
-            7
+            7,
+            25
           ]
         }
       ],
@@ -403,8 +406,8 @@
         "Node name for S&R": "EmptyLTXVLatentVideo"
       },
       "widgets_values": [
-        832,
-        480,
+        384,
+        224,
         121,
         1
       ]
@@ -449,7 +452,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        2301611371631935648,
+        6297220151350979668,
         "randomize"
       ]
     },
@@ -644,7 +647,7 @@
           "type": "LATENT",
           "slot_index": 0,
           "links": [
-            13
+            20
           ]
         },
         {
@@ -854,6 +857,618 @@
         "auto",
         "auto"
       ]
+    },
+    {
+      "id": 16,
+      "type": "ApplyFBCacheOnModel",
+      "pos": [
+        1120,
+        680
+      ],
+      "size": [
+        315,
+        180
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 17
+        },
+        {
+          "name": "object_to_patch",
+          "type": "STRING",
+          "widget": {
+            "name": "object_to_patch"
+          },
+          "link": null
+        },
+        {
+          "name": "residual_diff_threshold",
+          "type": "FLOAT",
+          "widget": {
+            "name": "residual_diff_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "start",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start"
+          },
+          "link": null
+        },
+        {
+          "name": "end",
+          "type": "FLOAT",
+          "widget": {
+            "name": "end"
+          },
+          "link": null
+        },
+        {
+          "name": "max_consecutive_cache_hits",
+          "type": "INT",
+          "widget": {
+            "name": "max_consecutive_cache_hits"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "wavespeed",
+        "ver": "0.3.32",
+        "Node name for S&R": "ApplyFBCacheOnModel"
+      },
+      "widgets_values": [
+        "diffusion_model",
+        0.1,
+        0.0,
+        1.0,
+        -1
+      ]
+    },
+    {
+      "id": 17,
+      "type": "EnhancedCompileModel",
+      "pos": [
+        1460,
+        680
+      ],
+      "size": [
+        315,
+        230
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "*",
+          "link": 18
+        },
+        {
+          "name": "is_patcher",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "is_patcher"
+          },
+          "link": null
+        },
+        {
+          "name": "object_to_patch",
+          "type": "STRING",
+          "widget": {
+            "name": "object_to_patch"
+          },
+          "link": null
+        },
+        {
+          "name": "compiler",
+          "type": "STRING",
+          "widget": {
+            "name": "compiler"
+          },
+          "link": null
+        },
+        {
+          "name": "fullgraph",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "fullgraph"
+          },
+          "link": null
+        },
+        {
+          "name": "dynamic",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "dynamic"
+          },
+          "link": null
+        },
+        {
+          "name": "mode",
+          "type": "STRING",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "options",
+          "type": "STRING",
+          "widget": {
+            "name": "options"
+          },
+          "link": null
+        },
+        {
+          "name": "disable",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "disable"
+          },
+          "link": null
+        },
+        {
+          "name": "backend",
+          "type": "STRING",
+          "widget": {
+            "name": "backend"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "wavespeed",
+        "ver": "0.3.32",
+        "Node name for S&R": "EnhancedCompileModel"
+      },
+      "widgets_values": [
+        true,
+        "diffusion_model",
+        "torch.compile",
+        false,
+        false,
+        "",
+        "",
+        true,
+        "inductor"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        1800,
+        680
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        },
+        {
+          "name": "sage_attention",
+          "type": "COMBO",
+          "widget": {
+            "name": "sage_attention"
+          },
+          "link": null
+        },
+        {
+          "name": "allow_compile",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "allow_compile"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "0.3.32",
+        "Node name for S&R": "PathchSageAttentionKJ"
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ]
+    },
+    {
+      "id": 19,
+      "type": "LatentUpscaleModelLoader",
+      "pos": [
+        780,
+        860
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT_UPSCALE_MODEL",
+          "type": "LATENT_UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "LatentUpscaleModelLoader",
+        "models": [
+          {
+            "name": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+            "directory": "latent_upscale_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "LTXVLatentUpsampler",
+      "pos": [
+        1120,
+        860
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "upscale_model",
+          "type": "LATENT_UPSCALE_MODEL",
+          "link": 21
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "LTXVLatentUpsampler"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 21,
+      "type": "KSamplerSelect",
+      "pos": [
+        1120,
+        380
+      ],
+      "size": [
+        315,
+        60
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "ManualSigmas",
+      "pos": [
+        1120,
+        500
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "0.909375, 0.725, 0.421875, 0.0"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "RandomNoise",
+      "pos": [
+        1120,
+        40
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        2338560158198509463,
+        "randomize"
+      ]
+    },
+    {
+      "id": 24,
+      "type": "CFGGuider",
+      "pos": [
+        1120,
+        180
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": 25,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1460,
+        180
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 26
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 27
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 28
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 29
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": []
     }
   ],
   "links": [
@@ -891,7 +1506,7 @@
     ],
     [
       5,
-      2,
+      18,
       0,
       9,
       0,
@@ -955,7 +1570,7 @@
     ],
     [
       13,
-      12,
+      25,
       0,
       13,
       0,
@@ -984,6 +1599,118 @@
       15,
       0,
       "VIDEO"
+    ],
+    [
+      17,
+      2,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      18,
+      16,
+      0,
+      17,
+      0,
+      "*"
+    ],
+    [
+      19,
+      17,
+      0,
+      18,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      12,
+      0,
+      20,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      19,
+      0,
+      20,
+      1,
+      "LATENT_UPSCALE_MODEL"
+    ],
+    [
+      22,
+      1,
+      0,
+      20,
+      2,
+      "VAE"
+    ],
+    [
+      23,
+      18,
+      0,
+      24,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      6,
+      0,
+      24,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      6,
+      1,
+      24,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      23,
+      0,
+      25,
+      0,
+      "NOISE"
+    ],
+    [
+      27,
+      24,
+      0,
+      25,
+      1,
+      "GUIDER"
+    ],
+    [
+      28,
+      21,
+      0,
+      25,
+      2,
+      "SAMPLER"
+    ],
+    [
+      29,
+      22,
+      0,
+      25,
+      3,
+      "SIGMAS"
+    ],
+    [
+      30,
+      20,
+      0,
+      25,
+      4,
+      "LATENT"
     ]
   ],
   "groups": [],
