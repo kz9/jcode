@@ -1,5 +1,5 @@
 {
-  "id": "1199e02a-189f-46c4-afe4-042b1874b852",
+  "id": "274a5382-c52d-47a8-842a-f471b748c0f7",
   "revision": 0,
   "last_node_id": 34,
   "last_link_id": 45,
@@ -459,8 +459,8 @@
         "Node name for S&R": "EmptyLTXVLatentVideo"
       },
       "widgets_values": [
-        384,
-        224,
+        288,
+        160,
         121,
         1
       ]
@@ -740,7 +740,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        5257372483982772142,
+        1063523575848127737,
         "randomize"
       ]
     },
@@ -1433,7 +1433,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        5618441847934624935,
+        7212348476869271063,
         "randomize"
       ]
     },

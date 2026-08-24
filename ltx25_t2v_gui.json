@@ -1,8 +1,8 @@
 {
-  "id": "e554f34a-2973-4876-b3e2-e610843c397b",
+  "id": "0a6649e5-0b8b-4851-9575-676722147512",
   "revision": 0,
-  "last_node_id": 26,
-  "last_link_id": 31,
+  "last_node_id": 24,
+  "last_link_id": 29,
   "nodes": [
     {
       "id": 1,
@@ -339,7 +339,7 @@
         "Node name for S&R": "LTXVConditioning"
       },
       "widgets_values": [
-        12
+        24
       ]
     },
     {
@@ -408,7 +408,7 @@
       "widgets_values": [
         288,
         160,
-        61,
+        121,
         1
       ]
     },
@@ -452,7 +452,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        7804657562587124296,
+        1893407096868417897,
         "randomize"
       ]
     },
@@ -597,7 +597,7 @@
         "Node name for S&R": "ManualSigmas"
       },
       "widgets_values": [
-        "1.0, 0.9875, 0.975, 0.909375, 0.421875, 0.0"
+        "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
       ]
     },
     {
@@ -728,7 +728,7 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            30
+            15
           ]
         }
       ],
@@ -740,8 +740,8 @@
       "widgets_values": [
         512,
         64,
-        128,
-        32
+        64,
+        8
       ]
     },
     {
@@ -1222,7 +1222,7 @@
         "Node name for S&R": "ManualSigmas"
       },
       "widgets_values": [
-        "0.909375, 0.421875, 0.0"
+        "0.909375, 0.725, 0.421875, 0.0"
       ]
     },
     {
@@ -1265,7 +1265,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        5663769897928142337,
+        8929870458239471331,
         "randomize"
       ]
     },
@@ -1390,201 +1390,6 @@
         "Node name for S&R": "SamplerCustomAdvanced"
       },
       "widgets_values": []
-    },
-    {
-      "id": 25,
-      "type": "RIFE VFI",
-      "pos": [
-        2140,
-        180
-      ],
-      "size": [
-        315,
-        270
-      ],
-      "flags": {},
-      "order": 24,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "ckpt_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "ckpt_name"
-          },
-          "link": null
-        },
-        {
-          "name": "frames",
-          "type": "IMAGE",
-          "link": 30
-        },
-        {
-          "name": "clear_cache_after_n_frames",
-          "type": "INT",
-          "widget": {
-            "name": "clear_cache_after_n_frames"
-          },
-          "link": null
-        },
-        {
-          "name": "multiplier",
-          "type": "INT",
-          "widget": {
-            "name": "multiplier"
-          },
-          "link": null
-        },
-        {
-          "name": "fast_mode",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "fast_mode"
-          },
-          "link": null
-        },
-        {
-          "name": "ensemble",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "ensemble"
-          },
-          "link": null
-        },
-        {
-          "name": "scale_factor",
-          "type": "FLOAT",
-          "widget": {
-            "name": "scale_factor"
-          },
-          "link": null
-        },
-        {
-          "name": "dtype",
-          "type": "COMBO",
-          "widget": {
-            "name": "dtype"
-          },
-          "link": null
-        },
-        {
-          "name": "torch_compile",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "torch_compile"
-          },
-          "link": null
-        },
-        {
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": [
-            31
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-frame-interpolation",
-        "ver": "0.3.32",
-        "Node name for S&R": "RIFE VFI"
-      },
-      "widgets_values": [
-        "rife49.pth",
-        1000,
-        2,
-        true,
-        false,
-        1.0,
-        "float16",
-        false,
-        4
-      ]
-    },
-    {
-      "id": 26,
-      "type": "ImageScale",
-      "pos": [
-        2480,
-        180
-      ],
-      "size": [
-        315,
-        150
-      ],
-      "flags": {},
-      "order": 25,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "link": 31
-        },
-        {
-          "name": "upscale_method",
-          "type": "COMBO",
-          "widget": {
-            "name": "upscale_method"
-          },
-          "link": null
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": null
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": null
-        },
-        {
-          "name": "crop",
-          "type": "COMBO",
-          "widget": {
-            "name": "crop"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": [
-            15
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.3.32",
-        "Node name for S&R": "ImageScale"
-      },
-      "widgets_values": [
-        "lanczos",
-        768,
-        448,
-        "center"
-      ]
     }
   ],
   "links": [
@@ -1702,7 +1507,7 @@
     ],
     [
       15,
-      26,
+      13,
       0,
       14,
       0,
@@ -1819,22 +1624,6 @@
       24,
       4,
       "LATENT"
-    ],
-    [
-      30,
-      13,
-      0,
-      25,
-      0,
-      "IMAGE"
-    ],
-    [
-      31,
-      25,
-      0,
-      26,
-      0,
-      "IMAGE"
     ]
   ],
   "groups": [],
