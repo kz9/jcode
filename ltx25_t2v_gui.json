@@ -1,5 +1,5 @@
 {
-  "id": "6fb841aa-9571-402d-acdb-4a801bf858d0",
+  "id": "e554f34a-2973-4876-b3e2-e610843c397b",
   "revision": 0,
   "last_node_id": 26,
   "last_link_id": 31,
@@ -452,7 +452,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        7067242566753412582,
+        7804657562587124296,
         "randomize"
       ]
     },
@@ -976,10 +976,10 @@
         "diffusion_model",
         "torch.compile",
         false,
-        true,
-        "",
-        "",
         false,
+        "",
+        "",
+        true,
         "inductor"
       ]
     },
@@ -1265,7 +1265,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        4516660274716336676,
+        5663769897928142337,
         "randomize"
       ]
     },
@@ -1507,7 +1507,7 @@
         false,
         1.0,
         "float16",
-        true,
+        false,
         4
       ]
     },
