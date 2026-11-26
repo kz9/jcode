@@ -1,5 +1,5 @@
 {
-  "id": "652d0186-02e6-4f2f-9ecf-0ae3d0ba4238",
+  "id": "36fc0c58-f33b-4d48-be1f-acfce2a39f48",
   "revision": 0,
   "last_node_id": 27,
   "last_link_id": 35,
@@ -455,7 +455,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        5127614736428155440,
+        1454634681350521752,
         "randomize"
       ]
     },
@@ -805,7 +805,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        2210065484668842983,
+        7705107417868147995,
         "randomize"
       ]
     },
@@ -1091,9 +1091,9 @@
         "Node name for S&R": "VAEDecodeTiled"
       },
       "widgets_values": [
-        512,
+        1280,
         64,
-        64,
+        128,
         8
       ]
     },
@@ -1169,6 +1169,30 @@
             "name": "scale_factor"
           },
           "link": null
+        },
+        {
+          "name": "dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "dtype"
+          },
+          "link": null
+        },
+        {
+          "name": "torch_compile",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "torch_compile"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
         }
       ],
       "outputs": [
@@ -1188,11 +1212,14 @@
       },
       "widgets_values": [
         "rife47.pth",
-        10,
+        200,
         2,
         true,
-        true,
-        1.0
+        false,
+        0.5,
+        "bfloat16",
+        false,
+        8
       ]
     },
     {
