@@ -1,5 +1,5 @@
 {
-  "id": "36fc0c58-f33b-4d48-be1f-acfce2a39f48",
+  "id": "38f9dfc1-29c2-4a81-93f7-70178985f037",
   "revision": 0,
   "last_node_id": 27,
   "last_link_id": 35,
@@ -455,7 +455,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        1454634681350521752,
+        6764137953437806448,
         "randomize"
       ]
     },
@@ -805,7 +805,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        7705107417868147995,
+        3714077078285313807,
         "randomize"
       ]
     },
@@ -1091,9 +1091,9 @@
         "Node name for S&R": "VAEDecodeTiled"
       },
       "widgets_values": [
-        1280,
+        768,
         64,
-        128,
+        64,
         8
       ]
     },
