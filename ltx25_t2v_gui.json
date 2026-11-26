@@ -1,8 +1,8 @@
 {
-  "id": "0a6649e5-0b8b-4851-9575-676722147512",
+  "id": "eadb379c-a5c9-4199-82a9-0d659f52fb78",
   "revision": 0,
-  "last_node_id": 24,
-  "last_link_id": 29,
+  "last_node_id": 23,
+  "last_link_id": 28,
   "nodes": [
     {
       "id": 1,
@@ -35,7 +35,7 @@
           "slot_index": 0,
           "links": [
             14,
-            21
+            20
           ]
         }
       ],
@@ -103,14 +103,14 @@
         "Node name for S&R": "UNETLoader",
         "models": [
           {
-            "name": "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
-            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+            "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
             "directory": "diffusion_models"
           }
         ]
       },
       "widgets_values": [
-        "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+        "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
         "default"
       ]
     },
@@ -320,7 +320,7 @@
           "slot_index": 0,
           "links": [
             6,
-            23
+            22
           ]
         },
         {
@@ -329,7 +329,7 @@
           "slot_index": 1,
           "links": [
             7,
-            24
+            23
           ]
         }
       ],
@@ -452,7 +452,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        1893407096868417897,
+        3576316255117161743,
         "randomize"
       ]
     },
@@ -647,7 +647,7 @@
           "type": "LATENT",
           "slot_index": 0,
           "links": [
-            19
+            18
           ]
         },
         {
@@ -865,129 +865,9 @@
     },
     {
       "id": 16,
-      "type": "EnhancedCompileModel",
-      "pos": [
-        1460,
-        680
-      ],
-      "size": [
-        315,
-        230
-      ],
-      "flags": {},
-      "order": 15,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "*",
-          "link": 17
-        },
-        {
-          "name": "is_patcher",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "is_patcher"
-          },
-          "link": null
-        },
-        {
-          "name": "object_to_patch",
-          "type": "STRING",
-          "widget": {
-            "name": "object_to_patch"
-          },
-          "link": null
-        },
-        {
-          "name": "compiler",
-          "type": "STRING",
-          "widget": {
-            "name": "compiler"
-          },
-          "link": null
-        },
-        {
-          "name": "fullgraph",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "fullgraph"
-          },
-          "link": null
-        },
-        {
-          "name": "dynamic",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "dynamic"
-          },
-          "link": null
-        },
-        {
-          "name": "mode",
-          "type": "STRING",
-          "widget": {
-            "name": "mode"
-          },
-          "link": null
-        },
-        {
-          "name": "options",
-          "type": "STRING",
-          "widget": {
-            "name": "options"
-          },
-          "link": null
-        },
-        {
-          "name": "disable",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "disable"
-          },
-          "link": null
-        },
-        {
-          "name": "backend",
-          "type": "STRING",
-          "widget": {
-            "name": "backend"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "*",
-          "slot_index": 0,
-          "links": [
-            18
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "wavespeed",
-        "ver": "0.3.32",
-        "Node name for S&R": "EnhancedCompileModel"
-      },
-      "widgets_values": [
-        true,
-        "diffusion_model",
-        "torch.compile",
-        false,
-        false,
-        "",
-        "",
-        true,
-        "inductor"
-      ]
-    },
-    {
-      "id": 17,
       "type": "PathchSageAttentionKJ",
       "pos": [
-        1800,
+        1460,
         680
       ],
       "size": [
@@ -995,13 +875,13 @@
         150
       ],
       "flags": {},
-      "order": 16,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
           "name": "model",
           "type": "MODEL",
-          "link": 18
+          "link": 17
         },
         {
           "name": "sage_attention",
@@ -1027,7 +907,7 @@
           "slot_index": 0,
           "links": [
             5,
-            22
+            21
           ]
         }
       ],
@@ -1042,7 +922,7 @@
       ]
     },
     {
-      "id": 18,
+      "id": 17,
       "type": "LatentUpscaleModelLoader",
       "pos": [
         780,
@@ -1053,7 +933,7 @@
         98
       ],
       "flags": {},
-      "order": 17,
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -1071,7 +951,7 @@
           "type": "LATENT_UPSCALE_MODEL",
           "slot_index": 0,
           "links": [
-            20
+            19
           ]
         }
       ],
@@ -1081,18 +961,18 @@
         "Node name for S&R": "LatentUpscaleModelLoader",
         "models": [
           {
-            "name": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
-            "url": "https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+            "name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
             "directory": "latent_upscale_models"
           }
         ]
       },
       "widgets_values": [
-        "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+        "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
       ]
     },
     {
-      "id": 19,
+      "id": 18,
       "type": "LTXVLatentUpsampler",
       "pos": [
         1120,
@@ -1103,23 +983,23 @@
         106
       ],
       "flags": {},
-      "order": 18,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 19
+          "link": 18
         },
         {
           "name": "upscale_model",
           "type": "LATENT_UPSCALE_MODEL",
-          "link": 20
+          "link": 19
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 21
+          "link": 20
         }
       ],
       "outputs": [
@@ -1128,7 +1008,7 @@
           "type": "LATENT",
           "slot_index": 0,
           "links": [
-            29
+            28
           ]
         }
       ],
@@ -1140,7 +1020,7 @@
       "widgets_values": []
     },
     {
-      "id": 20,
+      "id": 19,
       "type": "KSamplerSelect",
       "pos": [
         1120,
@@ -1151,7 +1031,7 @@
         60
       ],
       "flags": {},
-      "order": 19,
+      "order": 18,
       "mode": 0,
       "inputs": [
         {
@@ -1169,7 +1049,7 @@
           "type": "SAMPLER",
           "slot_index": 0,
           "links": [
-            27
+            26
           ]
         }
       ],
@@ -1183,7 +1063,7 @@
       ]
     },
     {
-      "id": 21,
+      "id": 20,
       "type": "ManualSigmas",
       "pos": [
         1120,
@@ -1194,7 +1074,7 @@
         106
       ],
       "flags": {},
-      "order": 20,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
@@ -1212,7 +1092,7 @@
           "type": "SIGMAS",
           "slot_index": 0,
           "links": [
-            28
+            27
           ]
         }
       ],
@@ -1226,7 +1106,7 @@
       ]
     },
     {
-      "id": 22,
+      "id": 21,
       "type": "RandomNoise",
       "pos": [
         1120,
@@ -1237,7 +1117,7 @@
         106
       ],
       "flags": {},
-      "order": 21,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
@@ -1255,7 +1135,7 @@
           "type": "NOISE",
           "slot_index": 0,
           "links": [
-            25
+            24
           ]
         }
       ],
@@ -1265,12 +1145,12 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        8929870458239471331,
+        2657065058582840341,
         "randomize"
       ]
     },
     {
-      "id": 23,
+      "id": 22,
       "type": "CFGGuider",
       "pos": [
         1120,
@@ -1281,23 +1161,23 @@
         150
       ],
       "flags": {},
-      "order": 22,
+      "order": 21,
       "mode": 0,
       "inputs": [
         {
           "name": "model",
           "type": "MODEL",
-          "link": 22
+          "link": 21
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 23
+          "link": 22
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 24
+          "link": 23
         },
         {
           "name": "cfg",
@@ -1314,7 +1194,7 @@
           "type": "GUIDER",
           "slot_index": 0,
           "links": [
-            26
+            25
           ]
         }
       ],
@@ -1328,7 +1208,7 @@
       ]
     },
     {
-      "id": 24,
+      "id": 23,
       "type": "SamplerCustomAdvanced",
       "pos": [
         1460,
@@ -1339,33 +1219,33 @@
         150
       ],
       "flags": {},
-      "order": 23,
+      "order": 22,
       "mode": 0,
       "inputs": [
         {
           "name": "noise",
           "type": "NOISE",
-          "link": 25
+          "link": 24
         },
         {
           "name": "guider",
           "type": "GUIDER",
-          "link": 26
+          "link": 25
         },
         {
           "name": "sampler",
           "type": "SAMPLER",
-          "link": 27
+          "link": 26
         },
         {
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 28
+          "link": 27
         },
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": 29
+          "link": 28
         }
       ],
       "outputs": [
@@ -1427,7 +1307,7 @@
     ],
     [
       5,
-      17,
+      16,
       0,
       9,
       0,
@@ -1491,7 +1371,7 @@
     ],
     [
       13,
-      24,
+      23,
       0,
       13,
       0,
@@ -1527,101 +1407,93 @@
       0,
       16,
       0,
-      "*"
-    ],
-    [
-      18,
-      16,
-      0,
-      17,
-      0,
       "MODEL"
     ],
     [
-      19,
+      18,
       12,
       0,
-      19,
+      18,
       0,
       "LATENT"
     ],
     [
-      20,
-      18,
-      0,
       19,
+      17,
+      0,
+      18,
       1,
       "LATENT_UPSCALE_MODEL"
     ],
     [
-      21,
+      20,
       1,
       0,
-      19,
+      18,
       2,
       "VAE"
     ],
     [
-      22,
-      17,
+      21,
+      16,
       0,
-      23,
+      22,
       0,
       "MODEL"
     ],
     [
-      23,
+      22,
       6,
       0,
-      23,
+      22,
       1,
       "CONDITIONING"
     ],
     [
-      24,
+      23,
       6,
       1,
-      23,
+      22,
       2,
       "CONDITIONING"
+    ],
+    [
+      24,
+      21,
+      0,
+      23,
+      0,
+      "NOISE"
     ],
     [
       25,
       22,
       0,
-      24,
-      0,
-      "NOISE"
+      23,
+      1,
+      "GUIDER"
     ],
     [
       26,
-      23,
+      19,
       0,
-      24,
-      1,
-      "GUIDER"
+      23,
+      2,
+      "SAMPLER"
     ],
     [
       27,
       20,
       0,
-      24,
-      2,
-      "SAMPLER"
-    ],
-    [
-      28,
-      21,
-      0,
-      24,
+      23,
       3,
       "SIGMAS"
     ],
     [
-      29,
-      19,
+      28,
+      18,
       0,
-      24,
+      23,
       4,
       "LATENT"
     ]
