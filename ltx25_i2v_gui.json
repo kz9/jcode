@@ -1,8 +1,8 @@
 {
-  "id": "2212f064-6d61-4787-a6e4-64e726128328",
+  "id": "35af4a4a-b07c-438b-85f8-93ed78d2897c",
   "revision": 0,
-  "last_node_id": 18,
-  "last_link_id": 20,
+  "last_node_id": 26,
+  "last_link_id": 34,
   "nodes": [
     {
       "id": 1,
@@ -34,8 +34,10 @@
           "type": "VAE",
           "slot_index": 0,
           "links": [
-            14,
-            18
+            15,
+            25,
+            29,
+            32
           ]
         }
       ],
@@ -93,7 +95,8 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            5
+            5,
+            16
           ]
         }
       ],
@@ -319,7 +322,8 @@
           "type": "CONDITIONING",
           "slot_index": 0,
           "links": [
-            6
+            6,
+            17
           ]
         },
         {
@@ -327,7 +331,8 @@
           "type": "CONDITIONING",
           "slot_index": 1,
           "links": [
-            7
+            7,
+            18
           ]
         }
       ],
@@ -394,7 +399,7 @@
           "type": "LATENT",
           "slot_index": 0,
           "links": [
-            20
+            31
           ]
         }
       ],
@@ -404,8 +409,8 @@
         "Node name for S&R": "EmptyLTXVLatentVideo"
       },
       "widgets_values": [
-        576,
-        320,
+        384,
+        224,
         121,
         1
       ]
@@ -450,7 +455,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        3011876320741770350,
+        6139196714892312150,
         "randomize"
       ]
     },
@@ -664,6 +669,356 @@
     },
     {
       "id": 13,
+      "type": "LatentUpscaleModelLoader",
+      "pos": [
+        780,
+        860
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT_UPSCALE_MODEL",
+          "type": "LATENT_UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "LatentUpscaleModelLoader",
+        "models": [
+          {
+            "name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+            "directory": "latent_upscale_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "LTXVLatentUpsampler",
+      "pos": [
+        1120,
+        860
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "upscale_model",
+          "type": "LATENT_UPSCALE_MODEL",
+          "link": 14
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "LTXVLatentUpsampler"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "RandomNoise",
+      "pos": [
+        1120,
+        40
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        4104162869686782556,
+        "randomize"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "CFGGuider",
+      "pos": [
+        1120,
+        180
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": 17,
+      "type": "KSamplerSelect",
+      "pos": [
+        1120,
+        380
+      ],
+      "size": [
+        315,
+        60
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "ManualSigmas",
+      "pos": [
+        1120,
+        500
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "0.909375, 0.725, 0.421875, 0.0"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1460,
+        180
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 19
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 20
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 21
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 22
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 20,
       "type": "VAEDecodeTiled",
       "pos": [
         1800,
@@ -674,18 +1029,18 @@
         150
       ],
       "flags": {},
-      "order": 12,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 13
+          "link": 24
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 14
+          "link": 25
         },
         {
           "name": "tile_size",
@@ -726,7 +1081,7 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            15
+            26
           ]
         }
       ],
@@ -743,7 +1098,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 21,
       "type": "CreateVideo",
       "pos": [
         2140,
@@ -754,13 +1109,13 @@
         106
       ],
       "flags": {},
-      "order": 13,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 15
+          "link": 26
         },
         {
           "name": "audio",
@@ -790,7 +1145,7 @@
           "type": "VIDEO",
           "slot_index": 0,
           "links": [
-            16
+            27
           ]
         }
       ],
@@ -805,7 +1160,7 @@
       ]
     },
     {
-      "id": 15,
+      "id": 22,
       "type": "SaveVideo",
       "pos": [
         2480,
@@ -816,13 +1171,13 @@
         120
       ],
       "flags": {},
-      "order": 14,
+      "order": 21,
       "mode": 0,
       "inputs": [
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 16
+          "link": 27
         },
         {
           "name": "filename_prefix",
@@ -862,7 +1217,7 @@
       ]
     },
     {
-      "id": 16,
+      "id": 23,
       "type": "LoadImage",
       "pos": [
         400,
@@ -873,7 +1228,7 @@
         260
       ],
       "flags": {},
-      "order": 15,
+      "order": 22,
       "mode": 0,
       "inputs": [
         {
@@ -899,7 +1254,7 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            17
+            28
           ]
         },
         {
@@ -920,7 +1275,7 @@
       ]
     },
     {
-      "id": 17,
+      "id": 24,
       "type": "LTXVPreprocess",
       "pos": [
         600,
@@ -931,13 +1286,13 @@
         82
       ],
       "flags": {},
-      "order": 16,
+      "order": 23,
       "mode": 0,
       "inputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 17
+          "link": 28
         },
         {
           "name": "img_compression",
@@ -954,7 +1309,8 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            19
+            30,
+            33
           ]
         }
       ],
@@ -968,7 +1324,7 @@
       ]
     },
     {
-      "id": 18,
+      "id": 25,
       "type": "LTXVImgToVideoInplace",
       "pos": [
         820,
@@ -979,23 +1335,23 @@
         150
       ],
       "flags": {},
-      "order": 17,
+      "order": 24,
       "mode": 0,
       "inputs": [
         {
           "name": "vae",
           "type": "VAE",
-          "link": 18
+          "link": 29
         },
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 19
+          "link": 30
         },
         {
           "name": "latent",
           "type": "LATENT",
-          "link": 20
+          "link": 31
         },
         {
           "name": "strength",
@@ -1031,6 +1387,73 @@
       },
       "widgets_values": [
         0.8,
+        false
+      ]
+    },
+    {
+      "id": 26,
+      "type": "LTXVImgToVideoInplace",
+      "pos": [
+        820,
+        740
+      ],
+      "size": [
+        315,
+        150
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 32
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 34
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.32",
+        "Node name for S&R": "LTXVImgToVideoInplace"
+      },
+      "widgets_values": [
+        1.0,
         false
       ]
     }
@@ -1126,7 +1549,7 @@
     ],
     [
       12,
-      18,
+      25,
       0,
       12,
       4,
@@ -1136,63 +1559,175 @@
       13,
       12,
       0,
-      13,
+      14,
       0,
       "LATENT"
     ],
     [
       14,
+      13,
+      0,
+      14,
+      1,
+      "LATENT_UPSCALE_MODEL"
+    ],
+    [
+      15,
       1,
       0,
-      13,
+      14,
+      2,
+      "VAE"
+    ],
+    [
+      16,
+      2,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      6,
+      0,
+      16,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      6,
+      1,
+      16,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      15,
+      0,
+      19,
+      0,
+      "NOISE"
+    ],
+    [
+      20,
+      16,
+      0,
+      19,
+      1,
+      "GUIDER"
+    ],
+    [
+      21,
+      17,
+      0,
+      19,
+      2,
+      "SAMPLER"
+    ],
+    [
+      22,
+      18,
+      0,
+      19,
+      3,
+      "SIGMAS"
+    ],
+    [
+      23,
+      26,
+      0,
+      19,
+      4,
+      "LATENT"
+    ],
+    [
+      24,
+      19,
+      0,
+      20,
+      0,
+      "LATENT"
+    ],
+    [
+      25,
+      1,
+      0,
+      20,
       1,
       "VAE"
     ],
     [
-      15,
-      13,
+      26,
+      20,
       0,
-      14,
+      21,
       0,
       "IMAGE"
     ],
     [
-      16,
-      14,
+      27,
+      21,
       0,
-      15,
+      22,
       0,
       "VIDEO"
     ],
     [
-      17,
-      16,
+      28,
+      23,
       0,
-      17,
+      24,
       0,
       "IMAGE"
     ],
     [
-      18,
+      29,
       1,
       0,
-      18,
+      25,
       0,
       "VAE"
     ],
     [
-      19,
-      17,
+      30,
+      24,
       0,
-      18,
+      25,
       1,
       "IMAGE"
     ],
     [
-      20,
+      31,
       7,
       0,
-      18,
+      25,
+      2,
+      "LATENT"
+    ],
+    [
+      32,
+      1,
+      0,
+      26,
+      0,
+      "VAE"
+    ],
+    [
+      33,
+      24,
+      0,
+      26,
+      1,
+      "IMAGE"
+    ],
+    [
+      34,
+      14,
+      0,
+      26,
       2,
       "LATENT"
     ]
