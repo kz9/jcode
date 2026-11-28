@@ -1,5 +1,5 @@
 {
-  "id": "d68f287d-d295-46ec-b81f-30dc686588c2",
+  "id": "7239ba07-0064-4138-963b-66cdad60f1fa",
   "revision": 0,
   "last_node_id": 29,
   "last_link_id": 37,
@@ -453,7 +453,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        452131593789360499,
+        4179162834964219005,
         "randomize"
       ]
     },
@@ -724,7 +724,7 @@
         "Node name for S&R": "KSamplerSelect"
       },
       "widgets_values": [
-        "euler"
+        "euler_ancestral"
       ]
     },
     {
@@ -1061,7 +1061,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        5755099091720729873,
+        8458742148036894363,
         "randomize"
       ]
     },
@@ -1402,10 +1402,10 @@
         "Node name for S&R": "VAEDecodeTiled"
       },
       "widgets_values": [
-        768,
+        512,
         64,
         64,
-        8
+        16
       ]
     },
     {
@@ -1455,7 +1455,7 @@
       "id": 28,
       "type": "CreateVideo",
       "pos": [
-        2480,
+        2140,
         180
       ],
       "size": [
@@ -1517,7 +1517,7 @@
       "id": 29,
       "type": "SaveVideo",
       "pos": [
-        2820,
+        2480,
         180
       ],
       "size": [

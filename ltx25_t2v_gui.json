@@ -1,8 +1,8 @@
 {
-  "id": "30494877-30c4-4ec6-b50f-6a5c66647fa9",
+  "id": "552c4ca7-24fb-43e4-979f-69b9421f772c",
   "revision": 0,
-  "last_node_id": 23,
-  "last_link_id": 28,
+  "last_node_id": 22,
+  "last_link_id": 27,
   "nodes": [
     {
       "id": 1,
@@ -340,7 +340,7 @@
         "Node name for S&R": "LTXVConditioning"
       },
       "widgets_values": [
-        12
+        24
       ]
     },
     {
@@ -409,7 +409,7 @@
       "widgets_values": [
         384,
         224,
-        65,
+        121,
         1
       ]
     },
@@ -453,7 +453,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        9155741026445615987,
+        2163316076433289671,
         "randomize"
       ]
     },
@@ -555,7 +555,7 @@
         "Node name for S&R": "KSamplerSelect"
       },
       "widgets_values": [
-        "euler"
+        "euler_ancestral"
       ]
     },
     {
@@ -803,7 +803,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        4097762129505618953,
+        2372625515753816099,
         "randomize"
       ]
     },
@@ -1089,142 +1089,17 @@
         "Node name for S&R": "VAEDecodeTiled"
       },
       "widgets_values": [
-        768,
+        512,
         64,
         64,
-        8
+        16
       ]
     },
     {
       "id": 21,
-      "type": "RIFE VFI",
-      "pos": [
-        2140,
-        180
-      ],
-      "size": [
-        315,
-        198
-      ],
-      "flags": {},
-      "order": 20,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "frames",
-          "type": "IMAGE",
-          "link": 26
-        },
-        {
-          "name": "optional_interpolation_states",
-          "type": "INTERPOLATION_STATES",
-          "link": null
-        },
-        {
-          "name": "ckpt_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "ckpt_name"
-          },
-          "link": null
-        },
-        {
-          "name": "clear_cache_after_n_frames",
-          "type": "INT",
-          "widget": {
-            "name": "clear_cache_after_n_frames"
-          },
-          "link": null
-        },
-        {
-          "name": "multiplier",
-          "type": "INT",
-          "widget": {
-            "name": "multiplier"
-          },
-          "link": null
-        },
-        {
-          "name": "fast_mode",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "fast_mode"
-          },
-          "link": null
-        },
-        {
-          "name": "ensemble",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "ensemble"
-          },
-          "link": null
-        },
-        {
-          "name": "scale_factor",
-          "type": "COMBO",
-          "widget": {
-            "name": "scale_factor"
-          },
-          "link": null
-        },
-        {
-          "name": "dtype",
-          "type": "COMBO",
-          "widget": {
-            "name": "dtype"
-          },
-          "link": null
-        },
-        {
-          "name": "torch_compile",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "torch_compile"
-          },
-          "link": null
-        },
-        {
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": [
-            27
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-frame-interpolation",
-        "ver": "1.0.7",
-        "Node name for S&R": "RIFE VFI"
-      },
-      "widgets_values": [
-        "rife47.pth",
-        200,
-        2,
-        true,
-        false,
-        0.5,
-        "bfloat16",
-        false,
-        8
-      ]
-    },
-    {
-      "id": 22,
       "type": "CreateVideo",
       "pos": [
-        2480,
+        2140,
         180
       ],
       "size": [
@@ -1232,13 +1107,13 @@
         106
       ],
       "flags": {},
-      "order": 21,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 27
+          "link": 26
         },
         {
           "name": "audio",
@@ -1268,7 +1143,7 @@
           "type": "VIDEO",
           "slot_index": 0,
           "links": [
-            28
+            27
           ]
         }
       ],
@@ -1283,10 +1158,10 @@
       ]
     },
     {
-      "id": 23,
+      "id": 22,
       "type": "SaveVideo",
       "pos": [
-        2820,
+        2480,
         180
       ],
       "size": [
@@ -1294,13 +1169,13 @@
         120
       ],
       "flags": {},
-      "order": 22,
+      "order": 21,
       "mode": 0,
       "inputs": [
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 28
+          "link": 27
         },
         {
           "name": "filename_prefix",
@@ -1554,14 +1429,6 @@
       21,
       0,
       22,
-      0,
-      "IMAGE"
-    ],
-    [
-      28,
-      22,
-      0,
-      23,
       0,
       "VIDEO"
     ]
