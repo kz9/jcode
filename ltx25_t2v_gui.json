@@ -1,5 +1,5 @@
 {
-  "id": "552c4ca7-24fb-43e4-979f-69b9421f772c",
+  "id": "3efa3c03-5a9f-47db-ac40-dc47fbea2827",
   "revision": 0,
   "last_node_id": 22,
   "last_link_id": 27,
@@ -172,14 +172,14 @@
         "Node name for S&R": "CLIPLoader",
         "models": [
           {
-            "name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
-            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+            "name": "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+            "url": "https://huggingface.co/Deadshot699/ltx-2.5-gemma4-12b-comfy-nvfp4/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
             "directory": "text_encoders"
           }
         ]
       },
       "widgets_values": [
-        "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
         "ltxv",
         "default"
       ]
@@ -453,7 +453,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        2163316076433289671,
+        1123388553033273567,
         "randomize"
       ]
     },
@@ -803,7 +803,7 @@
         "Node name for S&R": "RandomNoise"
       },
       "widgets_values": [
-        2372625515753816099,
+        3426780086430493,
         "randomize"
       ]
     },
@@ -1089,10 +1089,10 @@
         "Node name for S&R": "VAEDecodeTiled"
       },
       "widgets_values": [
-        512,
+        768,
         64,
         64,
-        16
+        8
       ]
     },
     {
